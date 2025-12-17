@@ -233,18 +233,6 @@ EY_Techathon/
 
 ---
 
-## 💰 Cost Estimate
-
-For a 24-hour hackathon demo:
-- **Bedrock Claude 3.5**: ~$2-5 (depends on usage)
-- **DynamoDB**: ~$0 (free tier)
-- **Lambda**: ~$0 (free tier)
-- **API Gateway**: ~$0 (free tier)
-
-**Total: ~$5 or less**
-
----
-
 ## 🏆 Differentiators
 
 1. **True Omnichannel**: Cart persists App → Kiosk → Back with context
