@@ -1,8 +1,10 @@
+<div align="center">
+
+![RetailAI Logo](logo/Logo_RetailAI.png)
+
 # RetailAI - Omnichannel AI Retail Assistant
 
 > 🏆 EY Techathon Entry - Personal Shopping Assistant with AWS Bedrock
-
-<div align="center">
 
 **An intelligent omnichannel shopping experience powered by Amazon Bedrock**
 
@@ -68,33 +70,11 @@ Create an AI-powered omnichannel retail assistant that:
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         Frontend (React + Vite)                 │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────────┐ │
-│  │ Chat UI  │  │ Product  │  │ Mode     │  │ Cart & Profile   │ │
-│  │          │  │ Carousel │  │ Switcher │  │                  │ │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────────────┘ │
-└─────────────────────────────┬───────────────────────────────────┘
-                              │
-                    ┌─────────▼─────────┐
-                    │    API Gateway    │
-                    └─────────┬─────────┘
-                              │
-     ┌────────────────────────┼────────────────────────┐
-     │                        │                        │
-┌────▼────┐  ┌────────────────▼────────────────┐  ┌────▼────┐
-│ Session │  │         Chat Handler            │  │Inventory│
-│ Manager │  │  (Amazon Bedrock Claude 3.5)    │  │ Check   │
-└────┬────┘  └────────────────┬────────────────┘  └────┬────┘
-     │                        │                        │
-     │        ┌───────────────┴───────────────┐        │
-     │        │                               │        │
-┌────▼────────▼────┐  ┌───────────────┐  ┌────▼────────▼────┐
-│   DynamoDB       │  │ Loyalty &     │  │   Reservation   │
-│   Sessions       │  │ Offers Lambda │  │   Handler       │
-└──────────────────┘  └───────────────┘  └─────────────────┘
-```
+<div align="center">
+
+![Architecture](architecture/Architecture.png)
+
+</div>
 
 ---
 
@@ -276,10 +256,13 @@ For a 24-hour hackathon demo:
 
 ## 👥 Team
 
-Built for **EY Techathon 2024**
+- **Krishna Mewara**
+- **Premansh Chakraborty**
+- **Nikhil Singh**
+- **Mriganka Dey**
 
 ---
 
 ## 📜 License
 
-MIT License - Built with ❤️ for EY Techathon
+MIT License - Made for EY Techathon 6.0
