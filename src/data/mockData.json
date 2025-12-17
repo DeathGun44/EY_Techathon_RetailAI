@@ -1,0 +1,668 @@
+{
+    "products": [
+        {
+            "id": "SKU_001",
+            "name": "Golden Sunshine Lehenga",
+            "description": "Light yellow silk lehenga with golden embroidery, perfect for Haldi ceremonies",
+            "category": "Lehenga",
+            "occasion": [
+                "Haldi",
+                "Mehendi",
+                "Sangeet",
+                "Wedding"
+            ],
+            "fabric": "Silk",
+            "color": "Yellow",
+            "colorHex": "#F7DC6F",
+            "price": 12500,
+            "originalPrice": 15000,
+            "discount": 17,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "/images/golden_lehenga.png",
+            "tags": [
+                "festive",
+                "light",
+                "breathable",
+                "traditional"
+            ],
+            "rating": 4.8,
+            "reviews": 234
+        },
+        {
+            "id": "SKU_002",
+            "name": "Ruby Red Banarasi Saree",
+            "description": "Elegant red Banarasi silk saree with intricate gold zari work",
+            "category": "Saree",
+            "occasion": [
+                "Wedding",
+                "Reception",
+                "Puja",
+                "Festival"
+            ],
+            "fabric": "Banarasi Silk",
+            "color": "Red",
+            "colorHex": "#C0392B",
+            "price": 8500,
+            "originalPrice": 10000,
+            "discount": 15,
+            "sizes": [
+                "Free Size"
+            ],
+            "image": "/images/red_saree.webp",
+            "tags": [
+                "elegant",
+                "traditional",
+                "bridal",
+                "festive"
+            ],
+            "rating": 4.9,
+            "reviews": 567
+        },
+        {
+            "id": "SKU_003",
+            "name": "Tropical Breeze Maxi Dress",
+            "description": "Flowy beach dress with floral prints, perfect for Goa vacations",
+            "category": "Dress",
+            "occasion": [
+                "Beach",
+                "Vacation",
+                "Casual",
+                "Resort"
+            ],
+            "fabric": "Georgette",
+            "color": "Turquoise",
+            "colorHex": "#1ABC9C",
+            "price": 3200,
+            "originalPrice": 4000,
+            "discount": 20,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "/images/beach_dress.png",
+            "tags": [
+                "flowy",
+                "light",
+                "breathable",
+                "beach"
+            ],
+            "rating": 4.6,
+            "reviews": 189
+        },
+        {
+            "id": "SKU_004",
+            "name": "Sunshine Yellow Cotton Kurta",
+            "description": "Comfortable cotton kurta in bright yellow, ideal for casual festive wear",
+            "category": "Kurta",
+            "occasion": [
+                "Haldi",
+                "Casual",
+                "Office",
+                "Festival"
+            ],
+            "fabric": "Cotton",
+            "color": "Yellow",
+            "colorHex": "#F4D03F",
+            "price": 1800,
+            "originalPrice": 2200,
+            "discount": 18,
+            "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL",
+                "XXL"
+            ],
+            "image": "/images/yellow_kurta.png",
+            "tags": [
+                "comfortable",
+                "light",
+                "breathable",
+                "casual"
+            ],
+            "rating": 4.5,
+            "reviews": 421
+        },
+        {
+            "id": "SKU_005",
+            "name": "Ocean Pearl Anarkali",
+            "description": "Stunning blue Anarkali suit with pearl embellishments",
+            "category": "Anarkali",
+            "occasion": [
+                "Sangeet",
+                "Reception",
+                "Festival",
+                "Party"
+            ],
+            "fabric": "Georgette",
+            "color": "Blue",
+            "colorHex": "#2980B9",
+            "price": 6800,
+            "originalPrice": 8000,
+            "discount": 15,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "/images/blue_anarkali.jpg",
+            "tags": [
+                "elegant",
+                "party",
+                "festive",
+                "embroidered"
+            ],
+            "rating": 4.7,
+            "reviews": 312
+        },
+        {
+            "id": "SKU_006",
+            "name": "Mustard Chaniya Choli",
+            "description": "Traditional Gujarati chaniya choli in mustard yellow with mirror work",
+            "category": "Chaniya Choli",
+            "occasion": [
+                "Navratri",
+                "Garba",
+                "Dandiya",
+                "Haldi"
+            ],
+            "fabric": "Cotton Silk",
+            "color": "Mustard",
+            "colorHex": "#D4AC0D",
+            "price": 5500,
+            "originalPrice": 6500,
+            "discount": 15,
+            "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "/images/chaniya_choli.png",
+            "tags": [
+                "traditional",
+                "mirror work",
+                "festive",
+                "dance"
+            ],
+            "rating": 4.8,
+            "reviews": 278
+        },
+        {
+            "id": "SKU_007",
+            "name": "Ivory Palazzo Set",
+            "description": "Elegant ivory palazzo set with subtle gold prints, perfect for brunches",
+            "category": "Co-ord Set",
+            "occasion": [
+                "Brunch",
+                "Casual",
+                "Office",
+                "Day Event"
+            ],
+            "fabric": "Crepe",
+            "color": "Ivory",
+            "colorHex": "#FDFEFE",
+            "price": 2800,
+            "originalPrice": 3500,
+            "discount": 20,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "/images/palazzo_set.jpg",
+            "tags": [
+                "elegant",
+                "comfortable",
+                "chic",
+                "modern"
+            ],
+            "rating": 4.4,
+            "reviews": 156
+        },
+        {
+            "id": "SKU_008",
+            "name": "Emerald Green Sharara",
+            "description": "Rich emerald green sharara suit with heavy embroidery",
+            "category": "Sharara",
+            "occasion": [
+                "Wedding",
+                "Reception",
+                "Engagement",
+                "Festival"
+            ],
+            "fabric": "Velvet",
+            "color": "Green",
+            "colorHex": "#27AE60",
+            "price": 9200,
+            "originalPrice": 11000,
+            "discount": 16,
+            "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "/images/green_sharara.jpg",
+            "tags": [
+                "heavy",
+                "embroidered",
+                "bridal",
+                "festive"
+            ],
+            "rating": 4.9,
+            "reviews": 445
+        },
+        {
+            "id": "SKU_009",
+            "name": "Lemon Zest Organza Saree",
+            "description": "Light and airy organza saree in lemon yellow with floral prints",
+            "category": "Saree",
+            "occasion": [
+                "Haldi",
+                "Day Wedding",
+                "Brunch",
+                "Festival"
+            ],
+            "fabric": "Organza",
+            "color": "Lemon Yellow",
+            "colorHex": "#F9E79F",
+            "price": 4200,
+            "originalPrice": 5000,
+            "discount": 16,
+            "sizes": [
+                "Free Size"
+            ],
+            "image": "/images/organza_saree.png",
+            "tags": [
+                "light",
+                "airy",
+                "floral",
+                "elegant"
+            ],
+            "rating": 4.7,
+            "reviews": 198
+        },
+        {
+            "id": "SKU_010",
+            "name": "Coral Sunset Gown",
+            "description": "Stunning floor-length gown in coral with sequin detailing",
+            "category": "Gown",
+            "occasion": [
+                "Reception",
+                "Cocktail",
+                "Party",
+                "Prom"
+            ],
+            "fabric": "Satin",
+            "color": "Coral",
+            "colorHex": "#E74C3C",
+            "price": 7500,
+            "originalPrice": 9000,
+            "discount": 17,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "/images/coral_gown.jpg",
+            "tags": [
+                "glamorous",
+                "party",
+                "sequin",
+                "evening"
+            ],
+            "rating": 4.6,
+            "reviews": 234
+        },
+        {
+            "id": "SKU_011",
+            "name": "Lavender Dreams Salwar Suit",
+            "description": "Soft lavender cotton salwar suit with chikankari embroidery",
+            "category": "Salwar Suit",
+            "occasion": [
+                "Casual",
+                "Office",
+                "Festival",
+                "Puja"
+            ],
+            "fabric": "Cotton",
+            "color": "Lavender",
+            "colorHex": "#D7BDE2",
+            "price": 3200,
+            "originalPrice": 3800,
+            "discount": 16,
+            "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL",
+                "XXL"
+            ],
+            "image": "/images/lavender_suit.jpg",
+            "tags": [
+                "comfortable",
+                "chikankari",
+                "elegant",
+                "office wear"
+            ],
+            "rating": 4.5,
+            "reviews": 367
+        },
+        {
+            "id": "SKU_012",
+            "name": "Turmeric Yellow Silk Saree",
+            "description": "Pure silk saree in traditional turmeric yellow with temple border",
+            "category": "Saree",
+            "occasion": [
+                "Haldi",
+                "Wedding",
+                "Puja",
+                "Festival"
+            ],
+            "fabric": "Pure Silk",
+            "color": "Turmeric Yellow",
+            "colorHex": "#F1C40F",
+            "price": 11000,
+            "originalPrice": 13000,
+            "discount": 15,
+            "sizes": [
+                "Free Size"
+            ],
+            "image": "/images/turmeric_saree.png",
+            "tags": [
+                "traditional",
+                "pure silk",
+                "temple border",
+                "festive"
+            ],
+            "rating": 4.9,
+            "reviews": 512
+        },
+        {
+            "id": "SKU_013",
+            "name": "Beachy Vibes Kaftan",
+            "description": "Flowy kaftan with tropical prints, perfect for beach resort wear",
+            "category": "Kaftan",
+            "occasion": [
+                "Beach",
+                "Resort",
+                "Pool Party",
+                "Vacation"
+            ],
+            "fabric": "Rayon",
+            "color": "Multi",
+            "colorHex": "#48C9B0",
+            "price": 1500,
+            "originalPrice": 1800,
+            "discount": 17,
+            "sizes": [
+                "Free Size"
+            ],
+            "image": "/images/beach_kaftan.png",
+            "tags": [
+                "flowy",
+                "beach",
+                "comfortable",
+                "tropical"
+            ],
+            "rating": 4.3,
+            "reviews": 145
+        },
+        {
+            "id": "SKU_014",
+            "name": "Rose Gold Cocktail Dress",
+            "description": "Shimmering rose gold dress with subtle sequin work",
+            "category": "Dress",
+            "occasion": [
+                "Cocktail",
+                "Party",
+                "Reception",
+                "Date Night"
+            ],
+            "fabric": "Shimmer",
+            "color": "Rose Gold",
+            "colorHex": "#E8DAEF",
+            "price": 4500,
+            "originalPrice": 5500,
+            "discount": 18,
+            "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "/images/cocktail_dress.jpg",
+            "tags": [
+                "shimmery",
+                "party",
+                "glamorous",
+                "evening"
+            ],
+            "rating": 4.7,
+            "reviews": 289
+        },
+        {
+            "id": "SKU_015",
+            "name": "Marigold Yellow Patola",
+            "description": "Authentic Patola saree in marigold yellow with traditional patterns",
+            "category": "Saree",
+            "occasion": [
+                "Haldi",
+                "Wedding",
+                "Festival",
+                "Special Occasion"
+            ],
+            "fabric": "Patola Silk",
+            "color": "Marigold",
+            "colorHex": "#F39C12",
+            "price": 18000,
+            "originalPrice": 22000,
+            "discount": 18,
+            "sizes": [
+                "Free Size"
+            ],
+            "image": "/images/patola_saree.jpg",
+            "tags": [
+                "authentic",
+                "traditional",
+                "handwoven",
+                "premium"
+            ],
+            "rating": 5.0,
+            "reviews": 89
+        }
+    ],
+    "stores": [
+        {
+            "id": "STORE_001",
+            "name": "Bandra Flagship",
+            "address": "123 Hill Road, Bandra West, Mumbai 400050",
+            "distance": "0 km",
+            "phone": "+91 22 1234 5678"
+        },
+        {
+            "id": "STORE_002",
+            "name": "Colaba Boutique",
+            "address": "45 Colaba Causeway, Mumbai 400001",
+            "distance": "8 km",
+            "phone": "+91 22 2345 6789"
+        },
+        {
+            "id": "STORE_003",
+            "name": "Juhu Store",
+            "address": "78 Juhu Tara Road, Mumbai 400049",
+            "distance": "5 km",
+            "phone": "+91 22 3456 7890"
+        },
+        {
+            "id": "STORE_004",
+            "name": "Andheri Mall",
+            "address": "Mall of Mumbai, Andheri East 400093",
+            "distance": "6 km",
+            "phone": "+91 22 4567 8901"
+        }
+    ],
+    "inventory": {
+        "SKU_001": {
+            "STORE_001": 3,
+            "STORE_002": 0,
+            "STORE_003": 2,
+            "STORE_004": 5,
+            "warehouse": 50
+        },
+        "SKU_002": {
+            "STORE_001": 2,
+            "STORE_002": 1,
+            "STORE_003": 0,
+            "STORE_004": 3,
+            "warehouse": 30
+        },
+        "SKU_003": {
+            "STORE_001": 5,
+            "STORE_002": 4,
+            "STORE_003": 6,
+            "STORE_004": 2,
+            "warehouse": 100
+        },
+        "SKU_004": {
+            "STORE_001": 10,
+            "STORE_002": 8,
+            "STORE_003": 12,
+            "STORE_004": 15,
+            "warehouse": 200
+        },
+        "SKU_005": {
+            "STORE_001": 2,
+            "STORE_002": 0,
+            "STORE_003": 1,
+            "STORE_004": 2,
+            "warehouse": 25
+        },
+        "SKU_006": {
+            "STORE_001": 4,
+            "STORE_002": 3,
+            "STORE_003": 2,
+            "STORE_004": 5,
+            "warehouse": 60
+        },
+        "SKU_007": {
+            "STORE_001": 8,
+            "STORE_002": 6,
+            "STORE_003": 7,
+            "STORE_004": 10,
+            "warehouse": 80
+        },
+        "SKU_008": {
+            "STORE_001": 1,
+            "STORE_002": 2,
+            "STORE_003": 0,
+            "STORE_004": 1,
+            "warehouse": 15
+        },
+        "SKU_009": {
+            "STORE_001": 3,
+            "STORE_002": 2,
+            "STORE_003": 4,
+            "STORE_004": 3,
+            "warehouse": 45
+        },
+        "SKU_010": {
+            "STORE_001": 2,
+            "STORE_002": 1,
+            "STORE_003": 2,
+            "STORE_004": 0,
+            "warehouse": 20
+        },
+        "SKU_011": {
+            "STORE_001": 6,
+            "STORE_002": 5,
+            "STORE_003": 8,
+            "STORE_004": 7,
+            "warehouse": 90
+        },
+        "SKU_012": {
+            "STORE_001": 2,
+            "STORE_002": 0,
+            "STORE_003": 1,
+            "STORE_004": 2,
+            "warehouse": 18
+        },
+        "SKU_013": {
+            "STORE_001": 12,
+            "STORE_002": 10,
+            "STORE_003": 15,
+            "STORE_004": 8,
+            "warehouse": 150
+        },
+        "SKU_014": {
+            "STORE_001": 4,
+            "STORE_002": 3,
+            "STORE_003": 2,
+            "STORE_004": 5,
+            "warehouse": 40
+        },
+        "SKU_015": {
+            "STORE_001": 1,
+            "STORE_002": 0,
+            "STORE_003": 0,
+            "STORE_004": 1,
+            "warehouse": 8
+        }
+    },
+    "users": {
+        "USER_123": {
+            "id": "USER_123",
+            "name": "Priya Sharma",
+            "email": "priya.sharma@email.com",
+            "phone": "+91 98765 43210",
+            "tier": "Silver",
+            "tierPoints": 2500,
+            "birthdayMonth": 12,
+            "savedCards": [
+                {
+                    "type": "HDFC",
+                    "last4": "8899",
+                    "expiry": "12/26"
+                },
+                {
+                    "type": "ICICI",
+                    "last4": "4532",
+                    "expiry": "08/25"
+                }
+            ],
+            "addresses": [
+                {
+                    "type": "Home",
+                    "address": "42 Palm Grove, Mumbai 400050"
+                },
+                {
+                    "type": "Office",
+                    "address": "Tech Park, BKC 400051"
+                }
+            ],
+            "preferences": {
+                "favoriteColors": [
+                    "Yellow",
+                    "Red",
+                    "Blue"
+                ],
+                "preferredFabric": "Silk",
+                "sizeTop": "M",
+                "sizeBottom": "L"
+            }
+        }
+    }
+}

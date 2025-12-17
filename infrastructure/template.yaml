@@ -1,0 +1,396 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  EY Techathon - Omnichannel AI Retail Assistant
+  StyleAI - Personal Shopping Assistant with AWS Bedrock
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.11
+    MemorySize: 256
+    Environment:
+      Variables:
+        AWS_REGION: us-east-1
+        SESSIONS_TABLE: !Ref SessionsTable
+        INVENTORY_TABLE: !Ref InventoryTable
+        RESERVATIONS_TABLE: !Ref ReservationsTable
+        ORDERS_TABLE: !Ref OrdersTable
+
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+      AllowHeaders: "'Content-Type,X-User-Id,X-Mode,Authorization'"
+      AllowOrigin: "'*'"
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - prod
+    Description: Deployment environment
+
+Resources:
+  # =====================
+  # API Gateway
+  # =====================
+  StyleAIApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub styleai-api-${Environment}
+      StageName: !Ref Environment
+      Description: StyleAI Omnichannel Shopping Assistant API
+      EndpointConfiguration:
+        Type: REGIONAL
+
+  # =====================
+  # Lambda Functions
+  # =====================
+  
+  # Chat Handler - Main AI conversation handler
+  ChatHandlerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-chat-handler-${Environment}
+      CodeUri: backend/chat_handler/
+      Handler: index.handler
+      Timeout: 60
+      MemorySize: 512
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+                - bedrock-runtime:InvokeModel
+                - bedrock-runtime:Converse
+              Resource: '*'
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Query
+              Resource:
+                - !GetAtt SessionsTable.Arn
+      Events:
+        ChatPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /chat
+            Method: POST
+        ChatOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /chat
+            Method: OPTIONS
+
+  # Session Manager - Omnichannel context storage
+  SessionManagerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-session-manager-${Environment}
+      CodeUri: backend/session_manager/
+      Handler: index.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SessionsTable
+      Events:
+        SessionGet:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /session/{userId}
+            Method: GET
+        SessionPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /session
+            Method: POST
+        SessionPut:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /session/{userId}
+            Method: PUT
+        SessionDelete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /session/{userId}
+            Method: DELETE
+        SessionOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /session/{userId}
+            Method: OPTIONS
+
+  # Inventory Check - Store availability
+  InventoryCheckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-inventory-check-${Environment}
+      CodeUri: backend/inventory_check/
+      Handler: index.handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref InventoryTable
+      Events:
+        InventoryGet:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /inventory
+            Method: GET
+        InventoryPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /inventory
+            Method: POST
+        InventoryOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /inventory
+            Method: OPTIONS
+
+  # Reservation Handler - Try-on reservations
+  ReservationHandlerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-reservation-handler-${Environment}
+      CodeUri: backend/reservation_handler/
+      Handler: index.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReservationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref InventoryTable
+      Events:
+        ReservationPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /reservation
+            Method: POST
+        ReservationGet:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /reservation
+            Method: GET
+        ReservationDelete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /reservation
+            Method: DELETE
+        ReservationOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /reservation
+            Method: OPTIONS
+
+  # Loyalty & Offers - Dynamic discounts
+  LoyaltyOffersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-loyalty-offers-${Environment}
+      CodeUri: backend/loyalty_offers/
+      Handler: index.handler
+      Events:
+        LoyaltyGet:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /loyalty
+            Method: GET
+        LoyaltyPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /loyalty
+            Method: POST
+        LoyaltyOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /loyalty
+            Method: OPTIONS
+
+  # Mock Payment - Payment simulation
+  PaymentMockFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ey-techathon-payment-mock-${Environment}
+      CodeUri: backend/payment_mock/
+      Handler: index.handler
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OrdersTable
+      Events:
+        PaymentPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /payment
+            Method: POST
+        PaymentOptions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StyleAIApi
+            Path: /payment
+            Method: OPTIONS
+
+  # =====================
+  # DynamoDB Tables
+  # =====================
+  
+  SessionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub EY-Sessions-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      Tags:
+        - Key: Project
+          Value: EY-Techathon
+        - Key: Environment
+          Value: !Ref Environment
+
+  InventoryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub EY-Inventory-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: sku
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sku
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: EY-Techathon
+        - Key: Environment
+          Value: !Ref Environment
+
+  ReservationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub EY-Reservations-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: reservationId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: reservationId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAtTimestamp
+        Enabled: true
+      Tags:
+        - Key: Project
+          Value: EY-Techathon
+        - Key: Environment
+          Value: !Ref Environment
+
+  OrdersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub EY-Orders-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: orderId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: orderId
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: EY-Techathon
+        - Key: Environment
+          Value: !Ref Environment
+
+  # =====================
+  # S3 Bucket for Products
+  # =====================
+  ProductsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub ey-techathon-products-${AWS::AccountId}-${Environment}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, HEAD]
+            AllowedOrigins: ['*']
+            MaxAge: 3600
+      Tags:
+        - Key: Project
+          Value: EY-Techathon
+
+  ProductsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ProductsBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub '${ProductsBucket.Arn}/*'
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${StyleAIApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}'
+    Export:
+      Name: !Sub StyleAI-ApiEndpoint-${Environment}
+
+  ChatEndpoint:
+    Description: Chat API endpoint
+    Value: !Sub 'https://${StyleAIApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}/chat'
+
+  SessionEndpoint:
+    Description: Session API endpoint
+    Value: !Sub 'https://${StyleAIApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}/session'
+
+  ProductsBucketName:
+    Description: S3 bucket for product images
+    Value: !Ref ProductsBucket
+    Export:
+      Name: !Sub StyleAI-ProductsBucket-${Environment}
+
+  SessionsTableName:
+    Description: DynamoDB table for sessions
+    Value: !Ref SessionsTable
+
+  InventoryTableName:
+    Description: DynamoDB table for inventory
+    Value: !Ref InventoryTable
+
+  ReservationsTableName:
+    Description: DynamoDB table for reservations
+    Value: !Ref ReservationsTable
